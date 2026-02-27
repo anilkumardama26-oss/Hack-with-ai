@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerPath AI — Get Started</title>
+    <meta name="description" content="Get started with CareerPath AI — AI-powered smart job matching." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #05080f;
+            --surface: #0d1220;
+            --surface2: #141a2e;
+            --border: rgba(99, 179, 237, 0.12);
+            --accent: #3b82f6;
+            --accent2: #06b6d4;
+            --accent3: #8b5cf6;
+            --green: #10b981;
+            --text: #e2e8f0;
+            --muted: #64748b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        @keyframes float-orb {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.05);
+            }
+        }
+
+        @keyframes pulse-badge {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(6, 182, 212, 0);
+            }
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .fade-up {
+            animation: fade-up 0.75s cubic-bezier(.22, .68, 0, 1.1) both;
+        }
+
+        .fade-up-2 {
+            animation: fade-up 0.75s cubic-bezier(.22, .68, 0, 1.1) 0.15s both;
+        }
+
+        .fade-up-3 {
+            animation: fade-up 0.75s cubic-bezier(.22, .68, 0, 1.1) 0.3s both;
+        }
+
+        .fade-up-4 {
+            animation: fade-up 0.75s cubic-bezier(.22, .68, 0, 1.1) 0.45s both;
+        }
+
+        /* ── Layout ── */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 24px;
+        }
+
+        /* Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+
+        .orb-1 {
+            top: 2%;
+            left: 8%;
+            width: 680px;
+            height: 680px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.11) 0%, transparent 65%);
+            animation: float-orb 11s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            top: 20%;
+            right: 2%;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 65%);
+            animation: float-orb 14s ease-in-out 3s infinite;
+        }
+
+        .orb-3 {
+            bottom: 5%;
+            left: 30%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.07) 0%, transparent 65%);
+            animation: float-orb 9s ease-in-out 1.5s infinite;
+        }
+
+        /* Grid overlay */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 179, 237, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 179, 237, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 1;
+            max-width: 740px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 30px;
+            padding: 7px 20px;
+            font-size: 13px;
+            color: var(--accent2);
+            font-weight: 500;
+            margin-bottom: 36px;
+            animation: pulse-badge 3s ease-in-out infinite;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent2);
+        }
+
+        h1 {
+            font-size: clamp(44px, 7vw, 70px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 24px;
+        }
+
+        .grad {
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.75;
+            max-width: 520px;
+            margin: 0 auto 48px;
+        }
+
+        /* Feature pills */
+        .pills {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 52px;
+        }
+
+        .pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 9px 20px;
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 500;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .pill:hover {
+            border-color: var(--accent2);
+            transform: translateY(-2px);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 52px;
+            padding: 28px 40px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* CTA */
+        .cta-wrap {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            padding: 16px 52px;
+            border-radius: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 17px;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 8px 40px rgba(59, 130, 246, 0.4);
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 52px rgba(59, 130, 246, 0.55);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            border: 1.5px solid var(--border);
+            padding: 15px 36px;
+            border-radius: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 17px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hint a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hint a:hover {
+            text-decoration: underline;
+        }
+
+        /* Feature cards at bottom */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 72px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: left;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .feat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .feat-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .feat-desc {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                padding: 14px 30px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <!-- Background -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <div class="badge fade-up">
+                <span class="badge-dot"></span>
+                AI-Powered &middot; Real-Time Job Matching
+            </div>
+
+            <h1 class="fade-up-2">
+                Find your perfect<br>
+                <span class="grad">career match</span>
+                &nbsp;&mdash; instantly
+            </h1>
+
+            <p class="subtitle fade-up-3">
+                MatchAI uses deep learning and contextual intelligence to bring together
+                the right candidates and the right jobs &mdash; with unmatched precision and speed.
+            </p>
+
+            <!-- Feature pills -->
+            <div class="pills fade-up-3">
+                <div class="pill">⚡ Real-Time AI Matching</div>
+                <div class="pill">🎯 94% Match Accuracy</div>
+                <div class="pill">🚀 3× Faster Hiring</div>
+                <div class="pill">📊 Live Dashboards</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats fade-up-3">
+                <div>
+                    <div class="stat-num">50K+</div>
+                    <div class="stat-lbl">Active Jobseekers</div>
+                </div>
+                <div>
+                    <div class="stat-num">12K+</div>
+                    <div class="stat-lbl">Open Positions</div>
+                </div>
+                <div>
+                    <div class="stat-num">94%</div>
+                    <div class="stat-lbl">Match Accuracy</div>
+                </div>
+                <div>
+                    <div class="stat-num">3.2×</div>
+                    <div class="stat-lbl">Faster Hiring</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-wrap fade-up-4">
+                <a href="login.html" class="btn-primary">Get Started &rarr;</a>
+                <a href="login.html" class="btn-outline">Sign In</a>
+            </div>
+            <p class="hint fade-up-4">
+                No credit card required &middot; Free to join &middot;
+                Already have an account? <a href="login.html">Log in</a>
+            </p>
+
+        </div>
+
+        <!-- Feature cards -->
+        <div class="features fade-up-4">
+            <div class="feature-card">
+                <div class="feat-icon" style="background:rgba(59,130,246,0.15)">🎯</div>
+                <div class="feat-title">Skill-Based Matching</div>
+                <div class="feat-desc">Match by verified technical and soft skills with precision vector embeddings.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon" style="background:rgba(16,185,129,0.15)">📍</div>
+                <div class="feat-title">Location-Aware Recs</div>
+                <div class="feat-desc">Factor commute, remote preferences, and relocation flexibility into every match.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon" style="background:rgba(139,92,246,0.15)">🏅</div>
+                <div class="feat-title">AI Candidate Ranking</div>
+                <div class="feat-desc">Neural models score candidates holistically, not just on keyword matches.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon" style="background:rgba(245,158,11,0.15)">💰</div>
+                <div class="feat-title">Salary Compatibility</div>
+                <div class="feat-desc">Align expectations with market benchmarks to reduce negotiation friction.</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

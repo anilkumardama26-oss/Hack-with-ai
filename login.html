@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerPath AI — Login</title>
+    <meta name="description" content="Sign in or create a free CareerPath AI account." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #05080f;
+            --surface: #0d1220;
+            --surface2: #141a2e;
+            --border: rgba(99, 179, 237, 0.12);
+            --accent: #3b82f6;
+            --accent2: #06b6d4;
+            --accent3: #8b5cf6;
+            --green: #10b981;
+            --yellow: #f59e0b;
+            --red: #ef4444;
+            --text: #e2e8f0;
+            --muted: #64748b;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        @keyframes float-orb {
+
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.05);
+            }
+        }
+
+        @keyframes pulse-badge {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(6, 182, 212, 0);
+            }
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slide-in-right {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slide-in-left {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.93);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        @keyframes blur-in {
+            from {
+                opacity: 0;
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        .right-panel {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            z-index: 10;
+        }
+
+        .orb-r {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 65%);
+            border-radius: 50%;
+            animation: float-orb 11s ease-in-out infinite;
+            pointer-events: none;
+            top: -200px;
+            right: -150px;
+        }
+
+        .form-wrap {
+            position: relative;
+            z-index: 2;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+            animation: slide-in-right 0.55s cubic-bezier(.22, .68, 0, 1.2) both;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 8px;
+            animation: fade-in-up 0.6s ease 0.1s both;
+        }
+
+        .form-sub {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 32px;
+            animation: fade-in-up 0.6s ease 0.2s both;
+        }
+
+        .tab-bar {
+            display: flex;
+            background: var(--surface2);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+            animation: fade-in-up 0.6s ease 0.25s both;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: transparent;
+            color: var(--muted);
+            position: relative;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(59, 130, 246, 0.35);
+        }
+
+        .tab-btn:not(.active):hover {
+            color: var(--text);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .error-msg {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--red);
+            margin-bottom: 16px;
+            display: none;
+            animation: slide-in-left 0.3s ease both;
+        }
+
+        .error-msg.show {
+            display: block;
+            animation: slide-in-left 0.3s ease both;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+            animation: fade-in-up 0.6s ease both;
+        }
+
+        .field:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .field:nth-child(3) {
+            animation-delay: 0.35s;
+        }
+
+        .field:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        input {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            transition: all 0.25s cubic-bezier(0.08, 0.82, 0.17, 1);
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+
+        input::placeholder {
+            color: var(--muted);
+            opacity: 0.6;
+        }
+
+        input[type="file"] {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-right: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        .role-lbl {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 12px;
+            animation: fade-in-up 0.6s ease 0.4s both;
+        }
+
+        .role-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            animation: fade-in-up 0.6s ease 0.45s both;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: capitalize;
+        }
+
+        .role-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .role-btn.active {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 11px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 4px;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+            letter-spacing: 0.01em;
+            animation: fade-in-up 0.6s ease 0.5s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .btn-submit:active::before {
+            animation: ripple 0.6s ease-out;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.5);
+            opacity: 0.95;
+        }
+
+        .btn-submit:disabled {
+            background: var(--surface2);
+            color: var(--muted);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+            animation: fade-in-up 0.6s ease 0.55s both;
+        }
+
+        .form-footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            animation: fade-in-up 0.6s ease 0.6s both;
+        }
+
+        .link {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .link:hover {
+            color: var(--accent2);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .form-wrap {
+                padding: 32px 24px;
+            }
+
+            .form-title {
+                font-size: 20px;
+            }
+
+            input {
+                font-size: 16px;
+            }
+        }
+
+        .social-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 24px 0;
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            animation: fade-in-up 0.6s ease 0.55s both;
+        }
+
+        .social-divider::before,
+        .social-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .social-divider:not(:empty)::before {
+            margin-right: 12px;
+        }
+
+        .social-divider:not(:empty)::after {
+            margin-left: 12px;
+        }
+
+        .social-logins {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            animation: fade-in-up 0.6s ease 0.6s both;
+        }
+
+        .social-btn {
+            flex: 1;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-btn:active {
+            transform: translateY(0);
+        }
+
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- ── Right form panel ── -->
+        <div class="right-panel">
+            <div class="orb-r"></div>
+
+            <div class="form-wrap slide-up">
+
+                <div class="form-title" id="formTitle">Welcome back</div>
+                <div class="form-sub" id="formSub">Sign in to access your dashboard</div>
+
+                <!-- Tab bar -->
+                <div class="tab-bar">
+                    <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Log In</button>
+                    <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Error -->
+                <div class="error-msg" id="errorMsg"></div>
+
+                <!-- Form -->
+                <form id="authForm" onsubmit="handleSubmit(event)">
+
+                    <!-- Name (signup only) -->
+                    <div class="field" id="fieldName" style="display:none">
+                        <label for="inputName">Full Name</label>
+                        <input type="text" id="inputName" placeholder="Jane Doe" autocomplete="name" />
+                    </div>
+
+                    <!-- Resume (signup only) -->
+                    <div class="field" id="fieldResume" style="display:none">
+                        <label for="inputResume">Resume (PDF/DOCX)</label>
+                        <input type="file" id="inputResume" accept=".pdf,.doc,.docx" />
+                    </div>
+
+                    <!-- Email -->
+                    <div class="field">
+                        <label for="inputEmail">Email</label>
+                        <input type="email" id="inputEmail" placeholder="you@example.com" autocomplete="email"
+                            required />
+                    </div>
+
+                    <!-- Password -->
+                    <div class="field">
+                        <label for="inputPassword">Password</label>
+                        <input type="password" id="inputPassword" placeholder="••••••••" autocomplete="current-password"
+                            required />
+                    </div>
+
+                    <!-- Role (signup only) -->
+                    <div id="fieldRole" style="display:none">
+                        <div class="role-lbl">I am a —</div>
+                        <div class="role-row">
+                            <button type="button" class="role-btn active" id="roleJobseeker"
+                                onclick="selectRole('jobseeker')">🔍 Jobseeker</button>
+                            <button type="button" class="role-btn" id="roleEmployer" onclick="selectRole('employer')">🏢
+                                Employer</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">Log In &rarr;</button>
+                </form>
+
+                <div class="social-divider" id="socialDivider">Or continue with</div>
+
+                <div class="social-logins" id="socialLogins">
+                    <button class="social-btn" title="Google" onclick="socialLogin('Google')">
+                        <svg viewBox="0 0 18 18">
+                            <path
+                                d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"
+                                fill="#4285f4" />
+                            <path
+                                d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                                fill="#34a853" />
+                            <path
+                                d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.96H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.04l3.007-2.333z"
+                                fill="#fbbc05" />
+                            <path
+                                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                                fill="#ea4335" />
+                        </svg>
+                    </button>
+                    <button class="social-btn" title="GitHub" onclick="socialLogin('GitHub')">
+                        <svg viewBox="0 0 16 16">
+                            <path fill="currentColor"
+                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                        </svg>
+                    </button>
+                    <button class="social-btn" title="LinkedIn" onclick="socialLogin('LinkedIn')">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#0a66c2"
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-footer">
+                    <span id="switchText">Don't have an account?</span>
+                    <span class="link" onclick="switchTab(currentTab === 'login' ? 'signup' : 'login')"
+                        id="switchLink">Sign up</span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentTab = 'login';
+        let selectedRole = 'jobseeker';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const isLogin = tab === 'login';
+
+            // Tab buttons
+            document.getElementById('tabLogin').className = 'tab-btn' + (isLogin ? ' active' : '');
+            document.getElementById('tabSignup').className = 'tab-btn' + (!isLogin ? ' active' : '');
+
+            // Title/subtitle
+            document.getElementById('formTitle').textContent = isLogin ? 'Welcome back' : 'Create your account';
+            document.getElementById('formSub').textContent = isLogin ? 'Sign in to access your dashboard' : 'Join MatchAI free — no credit card needed';
+
+            // Show/hide fields
+            document.getElementById('fieldName').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('fieldResume').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('fieldRole').style.display = isLogin ? 'none' : 'block';
+
+            // Submit label
+            document.getElementById('submitBtn').textContent = isLogin ? 'Log In →' : 'Create Account →';
+
+            // Switch link
+            document.getElementById('switchText').textContent = isLogin ? "Don't have an account? " : 'Already have an account? ';
+            document.getElementById('switchLink').textContent = isLogin ? 'Sign up' : 'Log in';
+
+            // autocomplete hint
+            document.getElementById('inputPassword').autocomplete = isLogin ? 'current-password' : 'new-password';
+
+            // Reset error
+            hideError();
+        }
+
+        function selectRole(role) {
+            selectedRole = role;
+            document.getElementById('roleJobseeker').className = 'role-btn' + (role === 'jobseeker' ? ' active' : '');
+            document.getElementById('roleEmployer').className = 'role-btn' + (role === 'employer' ? ' active' : '');
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('errorMsg');
+            el.textContent = msg; el.classList.add('show');
+        }
+        function hideError() {
+            document.getElementById('errorMsg').classList.remove('show');
+        }
+
+        function socialLogin(platform) {
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = `✦ Connecting to ${platform}...`;
+
+            // Simulate social auth
+            setTimeout(() => {
+                btn.disabled = false;
+                window.location.href = 'frontend.html';
+            }, 1200);
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            hideError();
+
+            const email = document.getElementById('inputEmail').value.trim();
+            const password = document.getElementById('inputPassword').value;
+            const name = document.getElementById('inputName').value.trim();
+
+            if (!email || !password) { showError('Please fill in all required fields.'); return; }
+            if (currentTab === 'signup' && !name) { showError('Please enter your full name.'); return; }
+            if (password.length < 6) { showError('Password must be at least 6 characters.'); return; }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = '✦ Authenticating...';
+
+            // Simulate auth — replace with real API call
+            setTimeout(() => {
+                btn.disabled = false;
+                // After successful auth, redirect to main app
+                window.location.href = 'frontend.html';
+            }, 1100);
+        }
+    </script>
+</body>
+
+</html>
